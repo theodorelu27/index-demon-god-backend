@@ -4,6 +4,7 @@
 When referring to colors and symbols in Battle Spirits, for documentation purposes, the original 6 symbols are referred to using the original 6 gemstones used to refer to each colors in the early English version of Battle Spirits:
 
 | Color | Gemstone | Abbreviation |
+|---|---|---|
 | Red | Ruby | R |
 | Purple | Amethyst | A |
 | Green | Emerald | E |
@@ -14,6 +15,7 @@ When referring to colors and symbols in Battle Spirits, for documentation purpos
 For non-color symbols, they are referred to based on their initials, if no duplicate is present for its abbreviation:
 
 | Attribute | Abbreviation |
+|---|---|---|
 | Ultimate | U |
 | God | G |
 | Six-colored (Omni Symbol) | O |
@@ -22,6 +24,7 @@ For colored-symbol with added attributes, such as colored God Symbols and EX Sym
 
 **Colored God Symbols**
 | Color | Gemstone | Abbreviation |
+|---|---|---|
 | Red | Crimson | C |
 | Purple | Lillac | L |
 | Green | Viridian | V |
@@ -31,6 +34,7 @@ For colored-symbol with added attributes, such as colored God Symbols and EX Sym
 
 **EX Symbols**
 | Color | Gemstone | Abbreviation |
+|---|---|---|
 | Red | Flame | F |
 | Purple | Moonshadow | M |
 | Green | Jade | J |
