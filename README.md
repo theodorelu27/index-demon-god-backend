@@ -1,3 +1,43 @@
+## Conventions
+
+### Colors and Symbols
+When referring to colors and symbols in Battle Spirits, for documentation purposes, the original 6 symbols are referred to using the original 6 gemstones used to refer to each colors in the early English version of Battle Spirits:
+
+| Color | Gemstone | Abbreviation |
+| Red | Ruby | R |
+| Purple | Amethyst | A |
+| Green | Emerald | E |
+| White | Diamond | D |
+| Yellow | Topaz | D |
+| Blue | Sapphire | S |
+
+For non-color symbols, they are referred to based on their initials, if no duplicate is present for its abbreviation:
+
+| Attribute | Abbreviation |
+| Ultimate | U |
+| God | G |
+| Six-colored (Omni Symbol) | O |
+
+For colored-symbol with added attributes, such as colored God Symbols and EX Symbols, an arbitrary color or gemstone with no prior duplicate initials are used:
+
+**Colored God Symbols**
+| Color | Gemstone | Abbreviation |
+| Red | Crimson | C |
+| Purple | Lillac | L |
+| Green | Viridian | V |
+| White | Pearl | P |
+| Yellow | Noble | N |
+| Blue | Zircone | Z |
+
+**EX Symbols**
+| Color | Gemstone | Abbreviation |
+| Red | Flame | F |
+| Purple | Moonshadow | M |
+| Green | Jade | J |
+| White | Quartz | Q |
+| Yellow | Khyrsos | K |
+| Blue | Beryl | B |
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
