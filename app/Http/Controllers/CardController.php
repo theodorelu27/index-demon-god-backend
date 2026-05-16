@@ -12,34 +12,38 @@ class CardController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Card::query();
+        $cacheKey = 'cards_index_' . md5($request->fullUrl());
 
-        if ($request->filled('name')) {
-            $query->where(function ($q) use ($request) { 
-                $q->where('name_oracle', 'like', '%' . $request->input('name') . '%')
-                    ->orWhere('name_en', 'like', '%' . $request->input('name') . '%')
-                    ->orWhere('name_jp', 'like', '%' . $request->input('name') . '%')
-                    ->orWhere('name_jp_reading', 'like', '%' . $request->input('name') . '%');
-            });
-        }
+        return cache()->remember($cacheKey, now()->addHours(24), function () use ($request) {
+            $query = Card::query();
 
-        if ($request->filled('color')) {
-            $query->where('color', $request->input('color'));
-        }
+            if ($request->filled('name')) {
+                $query->where(function ($q) use ($request) { 
+                    $q->where('name_oracle', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('name_en', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('name_jp', 'like', '%' . $request->input('name') . '%')
+                        ->orWhere('name_jp_reading', 'like', '%' . $request->input('name') . '%');
+                });
+            }
 
-        if ($request->filled('type')) {
-            $query->where('type', $request->input('type'));
-        }
+            if ($request->filled('color')) {
+                $query->where('color', $request->input('color'));
+            }
 
-        if ($request->filled('cost')) {
-            $query->where('cost', $request->input('cost'));
-        }
+            if ($request->filled('type')) {
+                $query->where('type', $request->input('type'));
+            }
 
-        if ($request->filled('effect')) {
-            $query->where('effect_raw', 'like', '%' . $request->input('effect') . '%');
-        }
+            if ($request->filled('cost')) {
+                $query->where('cost', $request->input('cost'));
+            }
 
-        return response()->json($query->paginate(20));
+            if ($request->filled('effect')) {
+                $query->where('effect_raw', 'like', '%' . $request->input('effect') . '%');
+            }
+
+            return $query->with('sets')->paginate(20);
+        });
     }
 
     /**
