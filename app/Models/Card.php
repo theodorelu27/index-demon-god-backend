@@ -13,6 +13,7 @@ class Card extends Model
         'name_jp',
         'name_jp_reading',
         'type',
+        'color',
         'is_revival',
         'is_contract',
         'cost',

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('name_jp', 60)->nullable();
             $table->string('name_jp_reading', 100)->nullable();
             $table->enum('type', ['spirit', 'nexus', 'magic', 'brave', 'ultimate', 'otherworld'])->nullable();
+            $table->string('color', 10)->nullable();
             $table->boolean('is_revival')->default(false);
             $table->boolean('is_contract')->default(false);
             $table->unsignedTinyInteger('cost')->nullable();
