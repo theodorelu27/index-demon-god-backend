@@ -10,13 +10,36 @@ class CardController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Card::with([
-            'sets' => function ($query) {
-                $query->wherePivot('is_primary', 1)->limit(1);
-            }, 
-            'levels', 'families', 'legality'])->get());
+        $query = Card::query();
+
+        if ($request->filled('name')) {
+            $query->where(function ($q) use ($request) { 
+                $q->where('name_oracle', 'like', '%' . $request->input('name') . '%')
+                    ->orWhere('name_en', 'like', '%' . $request->input('name') . '%')
+                    ->orWhere('name_jp', 'like', '%' . $request->input('name') . '%')
+                    ->orWhere('name_jp_reading', 'like', '%' . $request->input('name') . '%');
+            });
+        }
+
+        if ($request->filled('color')) {
+            $query->where('color', $request->input('color'));
+        }
+
+        if ($request->filled('type')) {
+            $query->where('type', $request->input('type'));
+        }
+
+        if ($request->filled('cost')) {
+            $query->where('cost', $request->input('cost'));
+        }
+
+        if ($request->filled('effect')) {
+            $query->where('effect_raw', 'like', '%' . $request->input('effect') . '%');
+        }
+
+        return response()->json($query->paginate(20));
     }
 
     /**
@@ -31,6 +54,7 @@ class CardController extends Controller
             'name_jp' => 'nullable|string|max:60',
             'name_jp_reading' => 'nullable|string|max:100',
             'type' => 'nullable|in:spirit,nexus,magic,brave,ultimate,otherworld',
+            'color' => 'nullable|string|max:10',
             'is_revival' => 'boolean',
             'is_contract' => 'boolean',
             'cost' => 'nullable|integer|max:255',
@@ -69,6 +93,7 @@ class CardController extends Controller
             'name_jp' => 'nullable|string|max:60',
             'name_jp_reading' => 'nullable|string|max:100',
             'type' => 'nullable|in:spirit,nexus,magic,brave,ultimate,otherworld',
+            'color' => 'nullable|string|max:10',
             'is_revival' => 'boolean',
             'is_contract' => 'boolean',
             'cost' => 'nullable|integer|max:255',
